@@ -8,13 +8,27 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic":
-          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+      // backgroundImage: {
+      // },
+      fontFamily: {
+        sans: ["var(--font-exo2)", "sans-serif"],
+        orbitron: ["var(--font-orbitron)", "sans-serif"],
       },
+      colors: {
+        primary_gray: "#979997",
+        primary_black: "#0c061d",
+        primary_green: "#73c676",
+        secondary_green: "#f2fff3",
+        body_background: "#101630"
+      }
+
     },
   },
   plugins: [],
 };
 export default config;
+
+
+// Green - #73c676
+// Grey - #979997
+// Black - #0c061d
