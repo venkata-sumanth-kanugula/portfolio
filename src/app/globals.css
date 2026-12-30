@@ -14,8 +14,21 @@
   }
 } */
 
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
-  background:#101630;
+  background: #0b1022;
+  color: #cbd5e1;
   /* background:#020406; */
   min-height:100vh;
 }

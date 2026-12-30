@@ -1,20 +1,24 @@
 import About from "@/components/about.component";
+import Contact from "@/components/contact.component";
+import Experience from "@/components/experience.component";
 import Header from "@/components/header.component";
 import Projects from "@/components/projects.component";
+import Skills from "@/components/skills.component";
 import SubHeader from "@/components/subheader.component";
 
 const IndexPage = () => {
   return (
-    <div>
-      <header className="sticky top-0 z-[22222]">
+    <div id="top">
+      <header className="sticky top-0 z-50">
         <Header />
       </header>
-      <main className="px-10 py-4">
-        <div className="flex flex-col gap-8">
-          <SubHeader />
-          <About />
-          <Projects />
-        </div>
+      <main className="mx-auto max-w-6xl px-4 sm:px-10 py-6 flex flex-col gap-20">
+        <SubHeader />
+        <About />
+        <Projects />
+        <Experience />
+        <Skills />
+        <Contact />
       </main>
     </div>
   );

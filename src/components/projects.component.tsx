@@ -1,21 +1,16 @@
 import React from "react";
-import ServerUtils from "./serverUtils.component";
+import { projects } from "@/data/portfolio";
 import ProjectCard from "./projectCard.component";
+import ServerUtils from "./serverUtils.component";
 
 const Projects = () => {
   return (
-    <section>
-      <div className="bg-transparent  px-4 py-8">
-        <ServerUtils.Heading className="text-center">
-          {"Latest Projects"}
-        </ServerUtils.Heading>
-        <div className="flex items-center  justify-center">
-          <div className="mt-10 sm:w-10/12 flex flex-col gap-20">
-            {[1, 2].map((each, index) => (
-              <ProjectCard key={index} index={index} />
-            ))}
-          </div>
-        </div>
+    <section id="work">
+      <ServerUtils.Heading>Selected work</ServerUtils.Heading>
+      <div className="mt-8 flex flex-col gap-14">
+        {projects.map((project, index) => (
+          <ProjectCard key={project.title} index={index} project={project} />
+        ))}
       </div>
     </section>
   );

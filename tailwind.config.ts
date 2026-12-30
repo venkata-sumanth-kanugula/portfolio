@@ -19,7 +19,8 @@ const config: Config = {
         primary_black: "#0c061d",
         primary_green: "#73c676",
         secondary_green: "#f2fff3",
-        body_background: "#101630"
+        body_background: "#0b1022",
+        panel: "#151c38"
       }
 
     },

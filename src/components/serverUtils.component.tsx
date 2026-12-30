@@ -1,71 +1,50 @@
-import Link from "next/link";
 import React from "react";
+import TechLogo from "./techLogo.component";
+
+interface IChildren {
+  children: React.ReactNode;
+}
 
 interface IServerUtils {
-  Title: React.FC<{
-    children: React.ReactNode;
-  }>;
-  Subtitle1: React.FC<{
-    children: React.ReactNode;
-  }>;
-  Subtitle2: React.FC<{
-    children: React.ReactNode;
-  }>;
-  ViewProjectButton: React.FC<{
-    href: string;
-  }>;
-  Heading: React.FC<{
-    children: React.ReactNode;
-    className?: string;
-  }>;
+  Title: React.FC<IChildren>;
+  Subtitle2: React.FC<IChildren>;
+  Heading: React.FC<IChildren & { className?: string }>;
+  Tags: React.FC<{ items: string[] }>;
 }
 
 const ServerUtils: IServerUtils = {
-  Title: (props) => {
-    return (
-      <>
-        <div className="text-xl lg:text-3xl uppercase tracking-wider font-orbitron font-extrabold text-primary_black ">
-          {props.children}
-        </div>
-      </>
-    );
-  },
-  Subtitle1: (props) => {
-    return (
-      <>
-        <div className="text-2xl tracking-wider font-extrabold text-primary_black ">
-          {props.children}
-        </div>
-      </>
-    );
-  },
-  Subtitle2: (props) => {
-    return (
-      <>
-        <div className="text-lg lg:text-2xl font-bold text-primary_green ">
-          {props.children}
-        </div>
-      </>
-    );
-  },
-  ViewProjectButton: (props) => {
-    return (
-      <Link href={props.href}>
-        <button className="w-full bg-primary_green rounded p-2 text-white font-medium">
-          {"View project"}
-        </button>
-      </Link>
-    );
-  },
-  Heading: (props) => {
-    return (
-      <h1
-        className={`text-primary_green text-2xl font-orbitron font-bold uppercase ${props.className}`}
-      >
-        {props.children}
-      </h1>
-    );
-  },
+  Title: (props) => (
+    <h1 className="text-3xl sm:text-4xl lg:text-5xl font-orbitron font-extrabold leading-tight text-white">
+      {props.children}
+    </h1>
+  ),
+  Subtitle2: (props) => (
+    <p className="text-lg lg:text-2xl font-bold text-primary_green">
+      {props.children}
+    </p>
+  ),
+  Heading: (props) => (
+    <h2
+      className={`text-primary_green text-2xl font-orbitron font-bold uppercase ${
+        props.className ?? ""
+      }`}
+    >
+      {props.children}
+    </h2>
+  ),
+  Tags: (props) => (
+    <ul className="flex flex-wrap gap-2">
+      {props.items.map((item) => (
+        <li
+          key={item}
+          className="flex items-center gap-2 rounded-md bg-white/10 px-3 py-1.5 text-[15px] text-slate-100"
+        >
+          <TechLogo name={item} />
+          {item}
+        </li>
+      ))}
+    </ul>
+  ),
 };
 
 export default ServerUtils;
