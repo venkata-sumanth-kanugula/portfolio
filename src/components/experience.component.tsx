@@ -10,7 +10,7 @@ const Experience = () => {
         {experience.map((job) => (
           <article
             key={job.company}
-            className="grid md:grid-cols-3 gap-4 md:gap-10"
+            className="reveal grid md:grid-cols-3 gap-4 md:gap-10"
           >
             <div>
               <h3 className="text-xl font-bold text-white">{job.role}</h3>
@@ -31,7 +31,7 @@ const Experience = () => {
           </article>
         ))}
       </div>
-      <div className="mt-14 grid md:grid-cols-2 gap-10">
+      <div className="reveal mt-14 grid md:grid-cols-2 gap-10">
         <div>
           <ServerUtils.Heading>Achievements</ServerUtils.Heading>
           {achievements.map((item) => (

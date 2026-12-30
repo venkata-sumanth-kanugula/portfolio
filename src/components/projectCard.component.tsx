@@ -8,17 +8,15 @@ const ProjectCard: React.FC<{ index: number; project: IProject }> = ({
 }) => {
   return (
     <article
-      className={`flex flex-col gap-5 md:gap-10 md:items-center ${
+      className={`reveal flex flex-col gap-5 md:gap-10 md:items-center ${
         index % 2 ? "md:flex-row-reverse" : "md:flex-row"
       }`}
     >
-      <div className="w-full md:w-2/5 shrink-0 rounded-xl bg-panel px-6 py-8 md:py-14 text-center">
+      <div className="w-full md:w-2/5 shrink-0 rounded-xl bg-panel transition-transform duration-300 hover:-translate-y-1.5 px-6 py-8 md:py-14 text-center">
         <p className="font-orbitron text-4xl lg:text-5xl font-extrabold text-primary_green">
           {project.metric}
         </p>
-        <p className="mt-2 font-medium text-slate-200">
-          {project.metricLabel}
-        </p>
+        <p className="mt-2 font-medium text-slate-200">{project.metricLabel}</p>
       </div>
       <div className="flex flex-col gap-4">
         <div>

@@ -10,7 +10,7 @@ const SubHeader = () => {
   return (
     <section className="pt-6 lg:pt-12">
       <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-        <div className="flex flex-col gap-4">
+        <div className="rise flex flex-col gap-4">
           <ServerUtils.Title>{profile.name}</ServerUtils.Title>
           <ServerUtils.Subtitle2>{profile.role}</ServerUtils.Subtitle2>
           <p className="text-slate-300 text-lg max-w-xl">{profile.intro}</p>
@@ -31,18 +31,29 @@ const SubHeader = () => {
           </div>
         </div>
         <dl className="rounded-xl bg-panel px-4 sm:px-6 divide-y divide-white/10">
-          {coreStack.map((row) => (
-            <div key={row.layer} className="py-4 sm:flex sm:items-center">
+          {coreStack.map((row, rowIndex) => (
+            <div
+              key={row.layer}
+              className="rise py-4 sm:flex sm:items-center"
+              style={{ "--i": rowIndex + 1 } as React.CSSProperties}
+            >
               <dt className="mb-3 sm:mb-0 sm:w-24 shrink-0 font-bold text-white">
                 {row.layer}
               </dt>
               <dd className="grid grid-cols-4 gap-2 grow">
-                {row.items.map((item) => (
+                {row.items.map((item, index) => (
                   <span
                     key={item}
                     className="flex flex-col items-center gap-2 text-center text-xs sm:text-[13px] leading-tight text-slate-300"
                   >
-                    <TechLogo name={item} size={34} />
+                    <span
+                      className="float"
+                      style={
+                        { "--i": rowIndex + index * 1.5 } as React.CSSProperties
+                      }
+                    >
+                      <TechLogo name={item} size={34} />
+                    </span>
                     {item}
                   </span>
                 ))}
@@ -53,7 +64,10 @@ const SubHeader = () => {
       </div>
       <dl className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8">
         {stats.map((stat) => (
-          <div key={stat.label} className="flex flex-col-reverse justify-end">
+          <div
+            key={stat.label}
+            className="reveal flex flex-col-reverse justify-end"
+          >
             <dt className="mt-1 text-slate-300">{stat.label}</dt>
             <dd className="font-orbitron text-3xl lg:text-4xl font-bold text-primary_green">
               {stat.value}

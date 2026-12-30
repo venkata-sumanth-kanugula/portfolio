@@ -3,11 +3,12 @@ export const profile = {
   role: "Full Stack Developer",
   stack: "React.js, Next.js, Node.js, Express.js and TypeScript",
   location: "Hyderabad, India",
+  site: "https://portfolio-venkata-sumanth.vercel.app",
   email: "venkatasumanth28@gmail.com",
   github: "https://github.com/venkata-sumanth-kanugula",
   linkedin: "https://www.linkedin.com/in/venkata-sumanth-kanugula",
   intro:
-    "I build scalable web applications end to end in JavaScript and TypeScript, and add AI features with the OpenAI API.",
+    "I turn product ideas into fast web apps with React, Next.js and Node.js, from the first screen to cloud deployment, with AI built in.",
   about: [
     "I'm a Full Stack Developer with 5+ years of experience building web applications with React.js, Next.js, Node.js and Express.js. I work across the stack: REST APIs, microservices, and real-time integrations with Server-Sent Events, Twilio and Firebase Cloud Messaging.",
     "I ship unit-tested code with Jest and Vitest in Agile teams, and use AI-assisted engineering with Claude Code, Cursor and Codex to deliver faster.",

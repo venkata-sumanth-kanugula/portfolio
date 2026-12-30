@@ -10,7 +10,7 @@ const Skills = () => {
         {skills.map((skill) => (
           <div
             key={skill.group}
-            className="grid md:grid-cols-3 gap-3 md:gap-10 py-5"
+            className="reveal grid md:grid-cols-3 gap-3 md:gap-10 py-5"
           >
             <h3 className="text-lg font-bold text-white">{skill.group}</h3>
             <div className="md:col-span-2">

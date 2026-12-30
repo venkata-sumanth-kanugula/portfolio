@@ -31,10 +31,91 @@ body {
   color: #cbd5e1;
   /* background:#020406; */
   min-height:100vh;
+  overflow-x: clip;
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+}
+
+/* Motion. Everything stays visible and still when reduced motion is on. */
+.marquee {
+  display: flex;
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  flex-shrink: 0;
+  gap: 1rem;
+  padding-right: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0 1rem;
+  }
+
+  .marquee-copy,
+  .motion-toggle {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: marquee 60s linear infinite;
+  }
+
+  .marquee-reverse {
+    animation-direction: reverse;
+  }
+
+  .marquee:hover .marquee-track,
+  body:has(#pause-motion:checked) :is(.marquee-track, .float) {
+    animation-play-state: paused;
+  }
+
+  .float {
+    animation: float 4s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -0.7s);
+  }
+
+  .rise {
+    animation: rise 0.7s ease-out backwards;
+    animation-delay: calc(var(--i, 0) * 0.1s);
+  }
+
+  /* Sections fade in as they scroll into view, where supported. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 200px;
+    }
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
   }
 }

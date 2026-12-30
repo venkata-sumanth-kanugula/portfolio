@@ -6,6 +6,8 @@ My personal portfolio website, built with **Next.js 14**, **TypeScript** and **T
 - About, selected work, experience, skills and contact sections built from reusable components
 - All content lives in one typed file, `src/data/portfolio.ts`
 - Dark theme with real technology logos, mapped in `src/data/logos.ts`
+- Moving logo carousel and scroll animations in pure CSS, with a pause control and reduced-motion support
+- SEO: page title, description, Open Graph and Twitter tags, structured data, sitemap and robots.txt
 - Server Components only, for a fast first load
 - Fully responsive layout with Tailwind CSS and Heroicons
 
