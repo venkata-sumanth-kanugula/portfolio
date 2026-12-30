@@ -77,7 +77,7 @@ body {
   }
 
   .marquee:hover .marquee-track,
-  body:has(#pause-motion:checked) :is(.marquee-track, .float) {
+  body:has(#pause-motion:checked) :is(.marquee-track, .float, .travel) {
     animation-play-state: paused;
   }
 
@@ -91,13 +91,85 @@ body {
     animation-delay: calc(var(--i, 0) * 0.1s);
   }
 
-  /* Sections fade in as they scroll into view, where supported. */
+  .travel {
+    animation: travel 3s ease-in-out infinite;
+  }
+
+  /* Scroll-linked effects. Browsers without support show everything still. */
   @supports (animation-timeline: view()) {
-    .reveal {
+    .reveal,
+    .reveal-left,
+    .reveal-right,
+    .reveal-footer,
+    .pop,
+    .grow-bar,
+    .grow-line {
       animation: rise linear both;
       animation-timeline: view();
+      animation-range: entry 0px entry 280px;
+    }
+
+    .reveal-left {
+      animation-name: from-left;
+    }
+
+    .reveal-right {
+      animation-name: from-right;
+    }
+
+    /* The footer is the last thing on the page, so it must finish early. */
+    .reveal-footer {
+      animation-name: zoom;
       animation-range: entry 0px entry 200px;
     }
+
+    .pop {
+      animation-name: zoom;
+      animation-range: entry calc(var(--i) * 18px)
+        entry calc(140px + var(--i) * 18px);
+    }
+
+    .grow-bar {
+      transform-origin: left;
+      animation-name: grow-x;
+      animation-range: entry 100px entry 420px;
+    }
+
+    .grow-line {
+      transform-origin: top;
+      animation-name: grow-y;
+      animation-range: entry 100px entry 420px;
+    }
+
+    .hero-exit {
+      animation: hero-exit linear both;
+      animation-timeline: view();
+      animation-range: exit 25% exit 100%;
+    }
+
+    .scroll-progress {
+      transform-origin: left;
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+.scroll-progress {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .scroll-progress {
+      display: block;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .travel {
+    display: none;
   }
 }
 
@@ -117,5 +189,60 @@ body {
   from {
     opacity: 0;
     transform: translateY(28px);
+  }
+}
+
+@keyframes from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-70px);
+  }
+}
+
+@keyframes from-right {
+  from {
+    opacity: 0;
+    transform: translateX(70px);
+  }
+}
+
+@keyframes zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes hero-exit {
+  to {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.96);
+  }
+}
+
+@keyframes travel {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
   }
 }

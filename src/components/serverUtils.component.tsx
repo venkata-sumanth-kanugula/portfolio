@@ -25,7 +25,7 @@ const ServerUtils: IServerUtils = {
   ),
   Heading: (props) => (
     <h2
-      className={`text-primary_green text-2xl font-orbitron font-bold uppercase ${
+      className={`reveal-left text-primary_green text-2xl font-orbitron font-bold uppercase ${
         props.className ?? ""
       }`}
     >
@@ -34,10 +34,11 @@ const ServerUtils: IServerUtils = {
   ),
   Tags: (props) => (
     <ul className="flex flex-wrap gap-2">
-      {props.items.map((item) => (
+      {props.items.map((item, index) => (
         <li
           key={item}
-          className="flex items-center gap-2 rounded-md bg-white/10 px-3 py-1.5 text-[15px] text-slate-100"
+          style={{ "--i": index } as React.CSSProperties}
+          className="pop flex items-center gap-2 rounded-md bg-white/10 px-3 py-1.5 text-[15px] text-slate-100"
         >
           <TechLogo name={item} />
           {item}

@@ -47,4 +47,5 @@ export const logos: Record<string, string> = {
   Vitest: "vitest",
   "React Testing Library": "testinglibrary",
   WordPress: "wordpress",
+  LinkedIn: "linkedin",
 };

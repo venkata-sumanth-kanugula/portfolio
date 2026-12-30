@@ -16,8 +16,14 @@ export const profile = {
 };
 
 export const coreStack = [
-  { layer: "Interface", items: ["React.js", "Next.js", "TypeScript", "Tailwind CSS"] },
-  { layer: "Services", items: ["Node.js", "Express.js", "Apache Kafka", "Socket.IO"] },
+  {
+    layer: "Interface",
+    items: ["React.js", "Next.js", "TypeScript", "Tailwind CSS"],
+  },
+  {
+    layer: "Services",
+    items: ["Node.js", "Express.js", "Apache Kafka", "Socket.IO"],
+  },
   { layer: "Data", items: ["PostgreSQL", "MongoDB", "Redis", "Firebase"] },
   { layer: "Cloud", items: ["AWS", "Docker", "Kubernetes", "GitHub Actions"] },
   { layer: "AI", items: ["OpenAI API", "LangChain", "Claude Code", "Cursor"] },
@@ -30,11 +36,31 @@ export const stats = [
   { value: "80%+", label: "unit test coverage on 30+ UI components" },
 ];
 
+export type IProjectVisual =
+  | {
+      kind: "steps";
+      steps: {
+        title: string;
+        detail: string;
+        logo?: string;
+        icon?: "split" | "lazy" | "memo" | "users" | "chart" | "growth";
+      }[];
+    }
+  | {
+      kind: "bars";
+      caption: string;
+      bars: {
+        label: string;
+        logo: string;
+        percent: number;
+        highlight?: boolean;
+      }[];
+    };
+
 export interface IProject {
   title: string;
   company: string;
-  metric: string;
-  metricLabel: string;
+  visual: IProjectVisual;
   description: string;
   tags: string[];
 }
@@ -43,8 +69,26 @@ export const projects: IProject[] = [
   {
     title: "Generative AI features",
     company: "Ova Innovation Labs",
-    metric: "RAG",
-    metricLabel: "document search on pgvector",
+    visual: {
+      kind: "steps",
+      steps: [
+        {
+          logo: "PostgreSQL",
+          title: "PostgreSQL + pgvector",
+          detail: "Documents stored as vector embeddings",
+        },
+        {
+          logo: "LangChain",
+          title: "LangChain",
+          detail: "Retrieval and multi-agent workflows",
+        },
+        {
+          logo: "OpenAI API",
+          title: "OpenAI API",
+          detail: "Answers and structured JSON output",
+        },
+      ],
+    },
     description:
       "Template generation with structured JSON outputs and SSE streaming, multi-agent workflows, and Retrieval-Augmented Generation document search using PostgreSQL vector embeddings.",
     tags: ["OpenAI API", "LangChain", "SSE", "PostgreSQL", "pgvector"],
@@ -52,17 +96,54 @@ export const projects: IProject[] = [
   {
     title: "Web apps and Chrome extension",
     company: "Ova Innovation Labs",
-    metric: "20%",
-    metricLabel: "better application performance",
+    visual: {
+      kind: "steps",
+      steps: [
+        {
+          icon: "split",
+          title: "Code splitting",
+          detail: "Load only the code a page needs",
+        },
+        {
+          icon: "lazy",
+          title: "Lazy loading",
+          detail: "Fetch the rest when it is used",
+        },
+        {
+          icon: "memo",
+          title: "Memoization",
+          detail: "Skip repeated rendering work",
+        },
+      ],
+    },
     description:
-      "Next.js and React.js applications and a monorepo-based Chrome extension, made faster through code splitting, lazy loading and memoization.",
-    tags: ["Next.js", "TypeScript", "Zustand", "TanStack Query", "Material UI", "Tailwind CSS", "Storybook"],
+      "Next.js and React.js applications and a monorepo-based Chrome extension, with performance improved by 20% through code splitting, lazy loading and memoization.",
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "Zustand",
+      "TanStack Query",
+      "Material UI",
+      "Tailwind CSS",
+      "Storybook",
+    ],
   },
   {
     title: "WordPress to Next.js migration",
     company: "PurpleTalk",
-    metric: "90%",
-    metricLabel: "less page load time",
+    visual: {
+      kind: "bars",
+      caption: "Page load time",
+      bars: [
+        { logo: "WordPress", label: "Before, on WordPress", percent: 100 },
+        {
+          logo: "Next.js",
+          label: "After, on Next.js: 90% less",
+          percent: 10,
+          highlight: true,
+        },
+      ],
+    },
     description:
       "Moved a WordPress website to Next.js with a redesigned UI, using Server-Side Rendering, Static Site Generation and dynamic routing, which also improved SEO rankings.",
     tags: ["WordPress", "Next.js", "SSR", "SSG", "SEO"],
@@ -70,8 +151,26 @@ export const projects: IProject[] = [
   {
     title: "Product analytics dashboards",
     company: "PurpleTalk",
-    metric: "10,000+",
-    metricLabel: "users tracked",
+    visual: {
+      kind: "steps",
+      steps: [
+        {
+          icon: "users",
+          title: "10,000+ users",
+          detail: "Usage and engagement tracked",
+        },
+        {
+          icon: "chart",
+          title: "Analytics dashboards",
+          detail: "Trends in one place",
+        },
+        {
+          icon: "growth",
+          title: "Product decisions",
+          detail: "Backed by data",
+        },
+      ],
+    },
     description:
       "Dashboards tracking usage and engagement, supporting data-driven product decisions.",
     tags: ["Dashboards", "Analytics"],
@@ -84,7 +183,20 @@ export const experience = [
     company: "Ova Innovation Labs Pvt Ltd",
     location: "Hyderabad",
     period: "June 2024 – Present",
-    stack: ["Next.js", "TypeScript", "Node.js", "Express.js", "MongoDB", "PostgreSQL", "Apache Kafka", "Docker", "Kubernetes", "AWS", "OpenAI API", "LangChain"],
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "PostgreSQL",
+      "Apache Kafka",
+      "Docker",
+      "Kubernetes",
+      "AWS",
+      "OpenAI API",
+      "LangChain",
+    ],
     points: [
       "Introduced AI-assisted engineering with Claude Code, Cursor and Codex, creating context files, coding rules and documentation that increased delivery speed by 30%.",
       "Built Generative AI features with the OpenAI API and LangChain, including SSE streaming, multi-agent workflows and RAG document search.",
@@ -98,7 +210,18 @@ export const experience = [
     company: "PurpleTalk India Pvt Ltd",
     location: "Hyderabad",
     period: "Oct 2021 – June 2024",
-    stack: ["Next.js", "Node.js", "Express.js", "MongoDB", "PostgreSQL", "Prisma", "Redis", "Jest", "Vitest", "Agora SDK"],
+    stack: [
+      "Next.js",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "PostgreSQL",
+      "Prisma",
+      "Redis",
+      "Jest",
+      "Vitest",
+      "Agora SDK",
+    ],
     points: [
       "Migrated a WordPress website to Next.js with SSR, SSG and dynamic routing, cutting page load time by 90%.",
       "Developed RESTful APIs using Node.js and Express.js with MongoDB, with JWT and OAuth 2.0 authentication, and login tokens stored in Redis and revoked on role changes.",
@@ -110,25 +233,104 @@ export const experience = [
 ];
 
 export const skills = [
-  { group: "Languages", items: ["JavaScript (ES6+)", "TypeScript", "HTML5", "CSS3"] },
-  { group: "Frontend", items: ["React.js", "Next.js", "React Native", "Redux", "Zustand", "TanStack Query", "Storybook"] },
-  { group: "UI and styling", items: ["Tailwind CSS", "Material UI", "Radix UI", "shadcn/ui", "Bootstrap", "Responsive Design", "SEO"] },
-  { group: "Backend and APIs", items: ["Node.js", "Express.js", "REST APIs", "JWT", "Zod", "Webhooks", "Swagger/OpenAPI"] },
-  { group: "System design and messaging", items: ["System Design", "Microservices", "Apache Kafka", "Redis"] },
-  { group: "Real-time", items: ["Server-Sent Events", "Socket.IO", "Firebase Cloud Messaging", "Twilio", "Agora SDK"] },
-  { group: "Databases, cloud and DevOps", items: ["MongoDB", "PostgreSQL", "Firebase", "AWS", "Docker", "Kubernetes", "GitHub Actions", "Git", "GitHub", "GitLab"] },
-  { group: "AI and LLM", items: ["OpenAI API", "LangChain", "Generative AI", "RAG", "AI Agents", "Claude Code", "ChatGPT Codex", "Cursor"] },
-  { group: "Testing and process", items: ["Jest", "Vitest", "React Testing Library", "Agile"] },
+  {
+    group: "Languages",
+    items: ["JavaScript (ES6+)", "TypeScript", "HTML5", "CSS3"],
+  },
+  {
+    group: "Frontend",
+    items: [
+      "React.js",
+      "Next.js",
+      "React Native",
+      "Redux",
+      "Zustand",
+      "TanStack Query",
+      "Storybook",
+    ],
+  },
+  {
+    group: "UI and styling",
+    items: [
+      "Tailwind CSS",
+      "Material UI",
+      "Radix UI",
+      "shadcn/ui",
+      "Bootstrap",
+      "Responsive Design",
+      "SEO",
+    ],
+  },
+  {
+    group: "Backend and APIs",
+    items: [
+      "Node.js",
+      "Express.js",
+      "REST APIs",
+      "JWT",
+      "Zod",
+      "Webhooks",
+      "Swagger/OpenAPI",
+    ],
+  },
+  {
+    group: "System design and messaging",
+    items: ["System Design", "Microservices", "Apache Kafka", "Redis"],
+  },
+  {
+    group: "Real-time",
+    items: [
+      "Server-Sent Events",
+      "Socket.IO",
+      "Firebase Cloud Messaging",
+      "Twilio",
+      "Agora SDK",
+    ],
+  },
+  {
+    group: "Databases, cloud and DevOps",
+    items: [
+      "MongoDB",
+      "PostgreSQL",
+      "Firebase",
+      "AWS",
+      "Docker",
+      "Kubernetes",
+      "GitHub Actions",
+      "Git",
+      "GitHub",
+      "GitLab",
+    ],
+  },
+  {
+    group: "AI and LLM",
+    items: [
+      "OpenAI API",
+      "LangChain",
+      "Generative AI",
+      "RAG",
+      "AI Agents",
+      "Claude Code",
+      "ChatGPT Codex",
+      "Cursor",
+    ],
+  },
+  {
+    group: "Testing and process",
+    items: ["Jest", "Vitest", "React Testing Library", "Agile"],
+  },
 ];
 
 export const achievements = [
   {
     title: "SPARK award, Employee of the Month",
-    detail: "PurpleTalk, August 2022, for exceptional performance and delivery.",
+    detail:
+      "PurpleTalk, August 2022, for exceptional performance and delivery.",
   },
   {
     title: "100% sprint commitment adherence",
-    detail: "Delivered production releases across products while leading cross-functional Agile teams.",
+    detail:
+      "Delivered production releases across products while leading cross-functional Agile teams.",
   },
 ];
 

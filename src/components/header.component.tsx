@@ -11,7 +11,7 @@ const headerLists = [
 
 const Header = () => {
   return (
-    <div className="bg-body_background w-full h-16 px-4 sm:px-12 shadow-md border-b border-white/15 flex items-center justify-between">
+    <div className="relative bg-body_background w-full h-16 px-4 sm:px-12 shadow-md border-b border-white/15 flex items-center justify-between">
       <a href="#top" aria-label="Back to top" className="hidden sm:block">
         <LightBulbIcon className="w-10 h-10 text-primary_green" />
       </a>
@@ -29,6 +29,10 @@ const Header = () => {
           ))}
         </ul>
       </nav>
+      <div
+        aria-hidden
+        className="scroll-progress absolute inset-x-0 -bottom-px h-0.5 bg-primary_green"
+      />
     </div>
   );
 };

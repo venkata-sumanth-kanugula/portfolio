@@ -1,31 +1,38 @@
+import { EnvelopeIcon, MapPinIcon } from "@heroicons/react/24/solid";
 import React from "react";
 import { coreStack, profile, stats } from "@/data/portfolio";
 import ServerUtils from "./serverUtils.component";
 import TechLogo from "./techLogo.component";
 
 const secondaryButton =
-  "rounded-md border border-slate-500 px-5 py-2.5 font-bold text-white hover:border-primary_green hover:text-primary_green";
+  "flex items-center gap-2.5 rounded-md border border-slate-500 px-5 py-2.5 font-bold text-white hover:border-primary_green hover:text-primary_green";
 
 const SubHeader = () => {
   return (
     <section className="pt-6 lg:pt-12">
-      <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+      <div className="hero-exit grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
         <div className="rise flex flex-col gap-4">
           <ServerUtils.Title>{profile.name}</ServerUtils.Title>
           <ServerUtils.Subtitle2>{profile.role}</ServerUtils.Subtitle2>
           <p className="text-slate-300 text-lg max-w-xl">{profile.intro}</p>
-          <p className="text-slate-300">{profile.location}</p>
+          <p className="flex items-center gap-2 text-slate-300">
+            <MapPinIcon className="h-5 w-5 text-primary_green" />
+            {profile.location}
+          </p>
           <div className="mt-3 flex flex-wrap gap-3">
             <a
               href="#contact"
-              className="rounded-md border border-primary_green bg-primary_green px-5 py-2.5 font-bold text-primary_black hover:brightness-110"
+              className="flex items-center gap-2.5 rounded-md border border-primary_green bg-primary_green px-5 py-2.5 font-bold text-primary_black hover:brightness-110"
             >
+              <EnvelopeIcon className="h-5 w-5" />
               Contact me
             </a>
             <a href={profile.linkedin} className={secondaryButton}>
+              <TechLogo name="LinkedIn" />
               LinkedIn
             </a>
             <a href={profile.github} className={secondaryButton}>
+              <TechLogo name="GitHub" />
               GitHub
             </a>
           </div>

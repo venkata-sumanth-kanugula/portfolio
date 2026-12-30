@@ -5,7 +5,8 @@ import TechLogo from "./techLogo.component";
 // One entry per logo file: React Native and FCM share their parent's logo.
 const names = Object.keys(logos).filter(
   (name, index, all) =>
-    all.findIndex((other) => logos[other] === logos[name]) === index
+    name !== "LinkedIn" &&
+    all.findIndex((other) => logos[other] === logos[name]) === index,
 );
 const half = Math.ceil(names.length / 2);
 const rows = [names.slice(0, half), names.slice(half)];
